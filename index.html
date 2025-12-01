@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products CRUD</title>
+
+    <link rel="stylesheet" href="./CSS/all.min.css">
+    <link rel="stylesheet" href="./CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+</head>
+
+<body>
+
+    <h1 class="my-5 text-primary text-center fw-bold">Store Management System</h1>
+
+    <div class="w-75 mx-auto">
+        <div class="my-4">
+            <label for="productNameInput" class="text-primary">Product Name</label>
+            <input oninput="validateForm(this)" id="productNameInput" type="text" class="form-control">
+            <p class="alert alert-danger mt-1 py-2 d-none" id="productNameAlert">
+                Product name must starts with capital letter followed by from 1 to 15 (small or capital letters or
+                number or space or - or _)
+            </p>
+        </div>
+        <div class="my-4">
+            <label for="productCategoryInput" class="text-primary">Product Category</label>
+            <input oninput="validateForm(this)" id="productCategoryInput" type="text" class="form-control">
+            <p class="alert alert-danger mt-1 py-2 d-none" id="productCategoryAlert">
+                Product category must be one of the following : (mobile-tv-laptob-clothes-Home-super marhet-book)
+            </p>
+        </div>
+        <div class="my-4">
+            <label for="productPriceInput" class="text-primary">Product Price</label>
+            <input oninput="validateForm(this)" id="productPriceInput" type="text" class="form-control">
+            <p class="alert alert-danger mt-1 py-2 d-none" id="productPriceAlert">
+                Product price must be between 1 and 100000
+            </p>
+        </div>
+        <div class="my-4">
+            <label for="productDescriptionInput" class="text-primary">Product Description</label>
+            <textarea oninput="validateForm(this)" id="productDescriptionInput" class="form-control"></textarea>
+            <p class="alert alert-danger mt-1 py-2 d-none" id="productDescriptionAlert">
+                Product description starts with small or capital letter then from 2 to 300 any word letters
+            </p>
+        </div>
+        <div class="my-4">
+            <label for="productImageInput" class="text-primary">Product Image</label>
+            <input id="productImageInput" type="file" class="form-control">
+        </div>
+
+        <div class="text-center">
+            <button id="addBtn" onclick="addProduct()" class="btn btn-primary">Add Product</button>
+            <button id="updateBtn" onclick="updateProduct()" class="btn btn-warning d-none">Update Product</button>
+        </div>
+    </div>
+
+    <div class="my-5 w-50 mx-auto">
+        <input oninput="searchProduct()" id="searchInput" type="text" class="form-control"
+            placeholder="Search Product ...">
+    </div>
+    <table class="table container shadow-lg text-center">
+        <thead>
+            <th class="text-primary h5"></th>
+            <th class="text-primary h5">Product Name</th>
+            <th class="text-primary h5">Product Category</th>
+            <th class="text-primary h5">Product Price</th>
+            <th class="text-warning h5">Update Product</th>
+            <th class="text-danger  h5">Delete Product</th>
+        </thead>
+
+        <tbody id="tBody">
+
+        </tbody>
+    </table>
+
+    <script src="JS/bootstrap.bundle.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+
+</html>
